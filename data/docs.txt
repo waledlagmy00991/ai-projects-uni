@@ -1,0 +1,92 @@
+### Machine learning
+Machine learning is the part of artificial intelligence where a program improves at a task by learning patterns from examples instead of following rules written by hand. A model is fitted on data, then used to make predictions on new data it has not seen.
+
+### Supervised learning
+In supervised learning every training example comes with the correct answer, called a label. The model learns a mapping from inputs to labels. Classification predicts a category, regression predicts a number.
+
+### Unsupervised learning
+Unsupervised learning works without labels. The algorithm looks for structure in the data, such as groups of similar points or a smaller set of directions that describes the data.
+
+### Reinforcement learning
+Reinforcement learning trains an agent that takes actions in an environment and receives rewards. The goal is a policy that maximises the total reward over time, balancing exploration of new actions with exploitation of what already works.
+
+### Neural network
+A neural network stacks layers of simple units. Each unit computes a weighted sum of its inputs and passes the result through a non-linear activation function. Stacking layers lets the network represent complex functions.
+
+### Deep learning
+Deep learning is the use of neural networks with many layers. Depth lets the network build simple features in early layers and combine them into complex ones in later layers. It needs a lot of data and compute.
+
+### Convolutional neural network
+A convolutional neural network slides small filters over an image and learns the filter weights. The same filter is reused at every position, which keeps the number of parameters small and makes the network aware of local patterns such as edges.
+
+### Recurrent neural network
+A recurrent neural network processes a sequence one step at a time and carries a hidden state forward. The state lets it use earlier words when reading later ones. Plain RNNs forget long range context, which is why LSTM and GRU cells were introduced.
+
+### Transformer
+A transformer processes all tokens of a sequence at once and uses attention to decide which tokens matter for each other. Without recurrence it trains in parallel, which is why it became the base of modern language models.
+
+### Attention
+Attention computes a score between a query and every key, turns the scores into weights with softmax, and returns a weighted sum of the values. It lets a model focus on the parts of the input that are relevant to the current position.
+
+### Gradient descent
+Gradient descent minimises a loss function by repeatedly stepping in the direction opposite to the gradient. The learning rate controls the step size: too large and training diverges, too small and training is slow.
+
+### Backpropagation
+Backpropagation computes the gradient of the loss with respect to every weight by applying the chain rule backwards through the network. Once the gradients are known, an optimiser such as gradient descent updates the weights.
+
+### Overfitting
+Overfitting is when a model memorises the training data and fails on new data. Signs are a training score that is much higher than the validation score. More data, simpler models and regularisation all reduce it.
+
+### Regularisation
+Regularisation adds a penalty for large weights or complexity. L2 adds the sum of squared weights, L1 adds the sum of absolute weights and pushes some weights to exactly zero, and dropout randomly switches units off during training.
+
+### Train, validation and test split
+The training set is used to fit the model, the validation set to tune choices such as the learning rate, and the test set once at the end to estimate performance on unseen data. Touching the test set repeatedly turns it into a training set.
+
+### Cross validation
+Cross validation splits the data into k folds and trains k times, each time holding out one fold. Averaging the k scores gives a more stable estimate than a single split, at k times the cost.
+
+### Confusion matrix
+A confusion matrix counts true positives, false positives, false negatives and true negatives. Accuracy alone hides class imbalance: a model that always predicts the majority class can look accurate while being useless.
+
+### Precision and recall
+Precision is the share of predicted positives that are actually positive. Recall is the share of real positives that were found. The F1 score is their harmonic mean and is useful when the classes are unbalanced.
+
+### ROC and AUC
+The ROC curve plots the true positive rate against the false positive rate as the decision threshold moves. AUC is the area under that curve; 0.5 is random guessing and 1.0 is perfect ranking.
+
+### Decision tree
+A decision tree splits the data with a sequence of yes or no questions. Each split is chosen to reduce impurity, measured by gini or entropy. A tree is easy to read but can overfit if it grows too deep.
+
+### Random forest
+A random forest trains many decision trees on bootstrap samples and random subsets of features, then averages their votes. The averaging lowers variance, so a forest usually generalises better than a single tree.
+
+### Support vector machine
+A support vector machine finds the separating hyperplane with the largest margin between classes. With a kernel it can separate classes that are not linearly separable in the original feature space.
+
+### K-means clustering
+K-means picks k centroids, assigns every point to the nearest one, moves each centroid to the mean of its points, and repeats until the assignments stop changing. It is fast but the number of clusters must be chosen in advance.
+
+### Principal component analysis
+Principal component analysis finds the directions of greatest variance in the data. Keeping the first few components compresses the data and removes correlated noise, at the cost of losing some information.
+
+### Naive Bayes
+Naive Bayes applies Bayes' rule and assumes features are independent given the class. The assumption is usually false, yet the classifier works well for text because the ranking of classes is often still right.
+
+### K-nearest neighbours
+K-nearest neighbours stores the training data and labels a new point by the majority vote of its k closest neighbours. There is no training phase, but prediction cost grows with the size of the data.
+
+### Natural language processing
+Natural language processing is the field that builds systems which read, understand and generate human language. Classic steps are tokenisation, stop word removal, stemming and vectorisation; modern systems often work with embeddings.
+
+### TF-IDF
+TF-IDF weights a term by how often it appears in a document and divides by how many documents contain it. Common words get a low weight, rare and specific words get a high weight, which makes it a strong baseline for search.
+
+### Word embeddings
+Word embeddings map words to dense vectors so that similar words sit close together. Word2vec and GloVe learn them from co-occurrence statistics; the famous example is that the vector for king minus man plus woman is close to queen.
+
+### Large language model
+A large language model is a transformer trained to predict the next token on a very large text corpus. After training it can follow instructions, answer questions and write code, but it can also state wrong facts confidently.
+
+### Retrieval augmented generation
+Retrieval augmented generation combines a search step with a language model. Relevant documents are retrieved first and pasted into the prompt, so the model answers from supplied text instead of relying only on what it memorised.
