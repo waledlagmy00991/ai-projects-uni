@@ -67,7 +67,7 @@ All data is real and bundled in the repo; nothing is downloaded at run time.
 | `data/egypt_cities.csv` | 18 Egyptian cities with lat/lon | City-centre coordinates, rounded to 4 decimals |
 | `data/maze.txt` | 3 weighted mazes, 15x25 | Generated with a seeded recursive backtracker (a puzzle, not data) |
 | `data/eight_puzzle_starts.txt` | 4 start states, 0 = blank | Chosen by seeded random walks from the goal state |
-| `data/docs.txt` | 32 short texts about AI | Written for this exercise |
+| `data/docs.txt` | 31 short texts about AI | Written for this exercise |
 
 The maze, the 8-puzzle start states and `docs.txt` are puzzle inputs written for these exercises, not measurements.
 

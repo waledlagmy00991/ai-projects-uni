@@ -8,7 +8,7 @@ Project 12 - A small neural network from scratch
 وبعدين confusion matrix.
 
 Requirement:
-Train a 64-32-10 network on data/digits.csv (1797 handwritten digits, 8x8
+Train a 64-32-10 network on data/digits.csv (1796 handwritten digits, 8x8
 pixels, labels 0-9) with numpy only:
  - standardise the 64 pixel features, 80/20 split, fixed seed,
  - ReLU hidden layer of 32 units, softmax output, cross-entropy loss,

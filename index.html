@@ -576,7 +576,7 @@ PC12               0.170       1.3%       99.2%
   <article class="card" data-topic="neural" data-text="project 12 - a small neural network from scratch شبكة عصبية 64-32-10 بـbackprop يدوي على الأرقام المكتوبة اكتب شبكة عصبية بطبقة مخفية واحدة بـ numpy بس (forward + backprop يدوي) تتعلم
 أرقام مكتوبة بخط اليد (8x8) من data/digits.csv. طبقة مخفية 32 وحدة بـrelu،
 وsoftmax في الآخر، وmini-batch gradient descent، واطبع الـloss والدقة كل epoch
-وبعدين confusion matrix. train a 64-32-10 network on data/digits.csv (1797 handwritten digits, 8x8
+وبعدين confusion matrix. train a 64-32-10 network on data/digits.csv (1796 handwritten digits, 8x8
 pixels, labels 0-9) with numpy only:
  - standardise the 64 pixel features, 80/20 split, fixed seed,
  - relu hidden layer of 32 units, softmax output, cross-entropy loss,
@@ -599,7 +599,7 @@ no torch, no sklearn. backprop by hand. neural network mlp backpropagation backp
 أرقام مكتوبة بخط اليد (8x8) من data/digits.csv. طبقة مخفية 32 وحدة بـReLU،
 وsoftmax في الآخر، وmini-batch gradient descent، واطبع الـloss والدقة كل epoch
 وبعدين confusion matrix.</pre></details>
-    <details><summary>Requirement (English)</summary><pre>Train a 64-32-10 network on data/digits.csv (1797 handwritten digits, 8x8
+    <details><summary>Requirement (English)</summary><pre>Train a 64-32-10 network on data/digits.csv (1796 handwritten digits, 8x8
 pixels, labels 0-9) with numpy only:
  - standardise the 64 pixel features, 80/20 split, fixed seed,
  - ReLU hidden layer of 32 units, softmax output, cross-entropy loss,
@@ -728,7 +728,7 @@ top 5 recommendations for user 1 (mean rating 4.34, 61 movies seen):
 ...</pre></details>
     <p class="links"><a href="projects/14_recommender.py">open the code</a> &middot; <a href="RESULTS.md">full output in RESULTS.md</a> &middot; <a href="README.md">README</a></p>
   </article>
-  <article class="card" data-topic="nlp" data-text="project 15 - a mini search engine with tf-idf محرك بحث صغير بـtf-idf وcosine similarity عندك 32 مقال قصير عن الـai في data/docs.txt. اعمل محرك بحث صغير: احسب tf-idf
+  <article class="card" data-topic="nlp" data-text="project 15 - a mini search engine with tf-idf محرك بحث صغير بـtf-idf وcosine similarity عندك 31 مقال قصير عن الـai في data/docs.txt. اعمل محرك بحث صغير: احسب tf-idf
 لكل كلمة، وcosine similarity بين السؤال والمقالات، وارجع أفضل 3 نتائج. وبعدين
 قيّم البحث على 5 أسئلة عندها إجابة معروفة (precision@3). build a search engine over data/docs.txt (documents separated by blank lines,
 first line of each is &quot;### title&quot;):
@@ -747,7 +747,7 @@ first line of each is &quot;### title&quot;):
       <span class="tag">NLP</span>
     </header>
     <p class="run"><code>python projects/15_tfidf_search.py</code></p>
-    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">عندك 32 مقال قصير عن الـAI في data/docs.txt. اعمل محرك بحث صغير: احسب TF-IDF
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">عندك 31 مقال قصير عن الـAI في data/docs.txt. اعمل محرك بحث صغير: احسب TF-IDF
 لكل كلمة، وcosine similarity بين السؤال والمقالات، وارجع أفضل 3 نتائج. وبعدين
 قيّم البحث على 5 أسئلة عندها إجابة معروفة (precision@3).</pre></details>
     <details><summary>Requirement (English)</summary><pre>Build a search engine over data/docs.txt (documents separated by blank lines,
@@ -779,8 +779,8 @@ query: what is overfitting and how to reduce it
 
   <footer>
     Run anything with <code>python projects/&lt;file&gt;</code> after <code>pip install -r requirements.txt</code>.
-    Numbers in "Expected output" come from the bundled data, so your run should match.
-    <br>كل رقم في "Expected output" طالع من نفس الداتا اللي في الريبو، فالمفروض نتيجتك تطلع زيها.
+    Numbers under "First lines of the output" come from the bundled data, so your run should match.
+    <br>كل رقم في "First lines of the output" طالع من نفس الداتا اللي في الريبو، فالمفروض نتيجتك تطلع زيها.
   </footer>
 </div>
 <script>
