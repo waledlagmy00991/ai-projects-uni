@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI projects for university | مشاريع ذكاء اصطناعي للجامعة</title>
+<style>
+  :root {
+    --ink:#14181d; --muted:#5b6672; --line:#e3e7ec; --bg:#f7f8fa; --card:#ffffff;
+    --accent:#1f6feb; --accent-soft:#eaf1ff; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; line-height:1.55; }
+  .wrap { max-width: 980px; margin:0 auto; padding: 28px 18px 64px; }
+  h1 { font-size: 1.7rem; margin:0 0 6px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); margin:0 0 4px; }
+  .sub.ar { direction:rtl; text-align:right; }
+  .bar { position:sticky; top:0; background:var(--bg); padding:14px 0 10px; z-index:5; border-bottom:1px solid var(--line); }
+  input[type=search] { width:100%; padding:11px 14px; font-size:1rem; border:1px solid var(--line);
+    border-radius:10px; background:#fff; color:var(--ink); }
+  input[type=search]:focus { outline:2px solid var(--accent-soft); border-color:var(--accent); }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .chip { border:1px solid var(--line); background:#fff; color:var(--muted); padding:6px 12px;
+    border-radius:999px; font-size:.86rem; cursor:pointer; }
+  .chip.active { background:var(--accent-soft); border-color:#bcd3ff; color:var(--accent); font-weight:600; }
+  .count { color:var(--muted); font-size:.85rem; margin:14px 0 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin:14px 0; }
+  .card header { display:flex; gap:12px; align-items:flex-start; }
+  .num { font-family:var(--mono); font-size:.8rem; color:var(--accent); background:var(--accent-soft);
+    border-radius:8px; padding:3px 7px; }
+  .card h2 { font-size:1.02rem; margin:0; }
+  .card .ar { margin:3px 0 0; color:var(--muted); font-size:.92rem; }
+  .tag { margin-left:auto; font-size:.74rem; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; white-space:nowrap; }
+  .run { font-size:.85rem; color:var(--muted); margin:10px 0 6px; }
+  code, pre { font-family:var(--mono); font-size:.82rem; }
+  .run code { background:#f2f4f7; padding:3px 7px; border-radius:6px; }
+  details { border-top:1px dashed var(--line); padding:8px 0 2px; }
+  summary { cursor:pointer; font-size:.88rem; color:var(--accent); }
+  pre { background:#f7f9fb; border:1px solid var(--line); border-radius:9px; padding:10px 12px;
+    overflow-x:auto; white-space:pre-wrap; margin:8px 0 4px; }
+  pre.ar { direction:rtl; text-align:right; font-family: system-ui, Tahoma, Arial, sans-serif; font-size:.9rem; }
+  pre.out { max-height:280px; overflow-y:auto; }
+  .links { margin:8px 0 0; font-size:.85rem; }
+  a { color:var(--accent); }
+  footer { color:var(--muted); font-size:.85rem; margin-top:26px; border-top:1px solid var(--line); padding-top:14px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI projects for university</h1>
+  <p class="sub">15 small projects, each with its assignment, its code and its data. numpy and pandas only.</p>
+  <p class="sub ar" dir="rtl">15 مشروع صغير، كل واحد فيه المطلوب والكود والداتا. من غير scikit-learn ولا PyTorch ولا نت.</p>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="search: kmeans, A*, spam, PCA ... / دوّر: kmeans, A*, سبام" autocomplete="off">
+    <div class="chips"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="search">Search</button><button class="chip" data-filter="supervised">Supervised</button><button class="chip" data-filter="unsupervised">Unsupervised</button><button class="chip" data-filter="neural">Neural nets</button><button class="chip" data-filter="nlp">NLP</button><button class="chip" data-filter="recommender">Recommender</button></div>
+    <p class="count" id="count"></p>
+  </div>
+
+  <main id="list">
+  <article class="card" data-topic="search" data-text="project 01 - search algorithms on a maze خوارزميات البحث: bfs و dfs و ucs و greedy و a* على متاهة بتكاليف اكتب برنامج يلاقي طريق من نقطة البداية s لنقطة النهاية g في متاهة، ويقارن بين
+خمس خوارزميات بحث: bfs و dfs و uniform cost و greedy best-first و a*.
+كل خانة ليها تكلفة (الرقم المكتوب فيها، والنقطة العادية تكلفتها 1)، والمطلوب
+تقارن عدد الخطوات وتكلفة الطريق وعدد العقد اللي كل خوارزمية فتحتها. implement five search algorithms on the weighted grid mazes in data/maze.txt:
+bfs, dfs, uniform-cost search (dijkstra), greedy best-first search, and a*.
+cells hold a cost: &#x27;.&#x27; and &#x27;s&#x27;/&#x27;g&#x27; cost 1, a digit costs that number, &#x27;#&#x27; is a wall.
+moves are 4-directional. for each algorithm report whether a path was found,
+the number of steps, the total path cost, and how many nodes were expanded.
+use the manhattan distance as the heuristic for greedy and a*.">
+    <header>
+      <span class="num">01</span>
+      <div>
+        <h2>Search algorithms on a maze</h2>
+        <p class="ar" dir="auto">خوارزميات البحث: BFS و DFS و UCS و Greedy و A* على متاهة بتكاليف</p>
+      </div>
+      <span class="tag">Search</span>
+    </header>
+    <p class="run"><code>python projects/01_search_algorithms.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب برنامج يلاقي طريق من نقطة البداية S لنقطة النهاية G في متاهة، ويقارن بين
+خمس خوارزميات بحث: BFS و DFS و Uniform Cost و Greedy Best-First و A*.
+كل خانة ليها تكلفة (الرقم المكتوب فيها، والنقطة العادية تكلفتها 1)، والمطلوب
+تقارن عدد الخطوات وتكلفة الطريق وعدد العقد اللي كل خوارزمية فتحتها.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement five search algorithms on the weighted grid mazes in data/maze.txt:
+BFS, DFS, uniform-cost search (Dijkstra), greedy best-first search, and A*.
+Cells hold a cost: &#x27;.&#x27; and &#x27;S&#x27;/&#x27;G&#x27; cost 1, a digit costs that number, &#x27;#&#x27; is a wall.
+Moves are 4-directional. For each algorithm report whether a path was found,
+the number of steps, the total path cost, and how many nodes were expanded.
+Use the Manhattan distance as the heuristic for greedy and A*.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">Maze 1  (15x25)
+algorithm found     steps   cost  expanded
+bfs       True         78    189       125
+dfs       True         78    193        84
+ucs       True         82    185       126
+greedy    True         78    193        89
+astar     True         82    185       122
+
+Maze 2  (15x25)
+algorithm found     steps   cost  expanded
+bfs       True         74    123        96
+dfs       True         86    148        87
+ucs       True         74    123        96
+greedy    True         74    123        88
+astar     True         74    123        91
+
+Maze 3  (15x25)
+algorithm found     steps   cost  expanded
+bfs       True         34     70        74
+dfs       True         54    126        57
+ucs       True         34     70        69
+greedy    True         34     70        35
+astar     True         34     70        42
+
+Reading: BFS counts steps, so it is optimal only when every cell costs 1.
+UCS and A* both minimise total cost; A* expands fewer nodes because the
+Manhattan distance never overestimates the remaining cost (admissible).</pre></details>
+    <p class="links"><a href="projects/01_search_algorithms.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="search" data-text="project 02 - the 8-puzzle with a* حل الـ8-puzzle بـa* ومسافة مانهاتن ومقارنة بـbfs لعبة الـ8-puzzle (3x3 فيها 8 قطع وخانة فاضية). اكتب بحث a* يوصل من الحالة
+الابتدائية للحالة النهائية بأقل عدد حركات، باستخدام مسافة مانهاتن كـ heuristic،
+وقارن عدد العقد اللي فتحها a* بعددها لو استخدمت bfs. solve the 8-puzzle with a*. the state is a tuple of 9 numbers (0 = blank).
+start states are in data/eight_puzzle_starts.txt, the goal is (1,2,3,4,5,6,7,8,0).
+use g(n) = moves so far and h(n) = sum of manhattan distances of every tile to
+its goal cell. report the solution length, number of moves, and nodes expanded,
+then run bfs on the same start to show the difference.">
+    <header>
+      <span class="num">02</span>
+      <div>
+        <h2>The 8-puzzle with A*</h2>
+        <p class="ar" dir="auto">حل الـ8-puzzle بـA* ومسافة مانهاتن ومقارنة بـBFS</p>
+      </div>
+      <span class="tag">Search</span>
+    </header>
+    <p class="run"><code>python projects/02_eight_puzzle.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">لعبة الـ8-puzzle (3x3 فيها 8 قطع وخانة فاضية). اكتب بحث A* يوصل من الحالة
+الابتدائية للحالة النهائية بأقل عدد حركات، باستخدام مسافة مانهاتن كـ heuristic،
+وقارن عدد العقد اللي فتحها A* بعددها لو استخدمت BFS.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Solve the 8-puzzle with A*. The state is a tuple of 9 numbers (0 = blank).
+Start states are in data/eight_puzzle_starts.txt, the goal is (1,2,3,4,5,6,7,8,0).
+Use g(n) = moves so far and h(n) = sum of Manhattan distances of every tile to
+its goal cell. Report the solution length, number of moves, and nodes expanded,
+then run BFS on the same start to show the difference.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">Start 1: (1, 2, 3, 4, 5, 6, 0, 7, 8)
+  A*   : solved=True moves=2 nodes_expanded=3
+         moves sequence: RR
+  BFS  : solved=True moves=2 nodes_expanded=7
+
+Start 2: (1, 2, 3, 0, 4, 6, 7, 5, 8)
+  A*   : solved=True moves=3 nodes_expanded=4
+         moves sequence: RDR
+  BFS  : solved=True moves=3 nodes_expanded=17
+
+Start 3: (1, 2, 3, 7, 8, 0, 4, 5, 6)
+  A*   : solved=True moves=19 nodes_expanded=873
+         moves sequence: ULLDDRULURRDDLLURDR
+  BFS  : solved=True moves=19 nodes_expanded=30265
+
+Start 4: (7, 1, 4, 5, 2, 3, 6, 8, 0)
+  A*   : solved=True moves=20 nodes_expanded=353
+         moves sequence: LLUURDDLUURRDLULDRDR
+  BFS  : solved=True moves=20 nodes_expanded=52487
+
+A* finds the same shortest solution as BFS while expanding far fewer nodes,
+because the Manhattan distance guides the search towards the goal.</pre></details>
+    <p class="links"><a href="projects/02_eight_puzzle.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="search" data-text="project 03 - tic-tac-toe with minimax تيك تاك تو بـminimax ثم alpha-beta ومقارنة عدد الحالات اكتب لاعب تيك تاك تو ذكي بخوارزمية minimax، وبعدها ضيف alpha-beta pruning
+وقارن عدد الحالات اللي اتفحصت قبل وبعد. اللاعب المثالي لازم ميتغلبش أبداً. implement a tic-tac-toe agent that plays with minimax, then add alpha-beta
+pruning. the board is a list of 9 cells, &quot;x&quot;, &quot;o&quot; or &quot;.&quot;. report:
+ 1. the number of nodes searched for the first move with and without pruning,
+ 2. 100 games of perfect x against a random o (x must never lose),
+ 3. one game of perfect play against itself (must be a draw).">
+    <header>
+      <span class="num">03</span>
+      <div>
+        <h2>Tic-tac-toe with minimax</h2>
+        <p class="ar" dir="auto">تيك تاك تو بـminimax ثم alpha-beta ومقارنة عدد الحالات</p>
+      </div>
+      <span class="tag">Search</span>
+    </header>
+    <p class="run"><code>python projects/03_tic_tac_toe_minimax.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب لاعب تيك تاك تو ذكي بخوارزمية minimax، وبعدها ضيف alpha-beta pruning
+وقارن عدد الحالات اللي اتفحصت قبل وبعد. اللاعب المثالي لازم ميتغلبش أبداً.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement a tic-tac-toe agent that plays with minimax, then add alpha-beta
+pruning. The board is a list of 9 cells, &quot;X&quot;, &quot;O&quot; or &quot;.&quot;. Report:
+ 1. the number of nodes searched for the first move with and without pruning,
+ 2. 100 games of perfect X against a random O (X must never lose),
+ 3. one game of perfect play against itself (must be a draw).</pre></details>
+    <details><summary>Expected output</summary><pre class="out">First move from an empty board
+  with alpha-beta : move=0 score=0 nodes=20866
+  plain minimax   : move=0 score=0 nodes=549946
+  pruning removed 529080 of 549946 nodes (96.2%)
+
+100 games, perfect X vs random O: X wins 99, O wins 0, draws 1
+
+Perfect play against itself:
+   X X O
+   O O X
+   X O X
+  result: draw</pre></details>
+    <p class="links"><a href="projects/03_tic_tac_toe_minimax.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="search" data-text="project 04 - genetic algorithm for the travelling salesman خوارزمية جينية لأقصر طريق بين 18 مدينة مصرية عندك 18 مدينة مصرية بإحداثياتها الحقيقية في data/egypt_cities.csv. اكتب
+خوارزمية جينية تلاقي أقصر طريق يعدي على كل المدن مرة واحدة ويرجع لنقطة البداية.
+أحسن مسافة في كل جيل، ومقارنة الناتج بجولة عشوائية. solve the travelling salesman problem on the egyptian cities in
+data/egypt_cities.csv with a genetic algorithm:
+ - a population of tours (permutations), population size 100,
+ - tournament selection (k=3),
+ - ordered crossover (ox) and swap mutation,
+ - elitism (best tour carried over unchanged),
+ - 300 generations, fixed random seed so the result is reproducible.
+report the best tour length in km, the route, the improvement over a random
+tour, and the generation where the best tour first appeared.
+
+notes: distances in km on the earth&#x27;s surface (haversine). fitness = 1 / length.">
+    <header>
+      <span class="num">04</span>
+      <div>
+        <h2>Genetic algorithm for the travelling salesman</h2>
+        <p class="ar" dir="auto">خوارزمية جينية لأقصر طريق بين 18 مدينة مصرية</p>
+      </div>
+      <span class="tag">Search</span>
+    </header>
+    <p class="run"><code>python projects/04_genetic_algorithm_tsp.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">عندك 18 مدينة مصرية بإحداثياتها الحقيقية في data/egypt_cities.csv. اكتب
+خوارزمية جينية تلاقي أقصر طريق يعدي على كل المدن مرة واحدة ويرجع لنقطة البداية.
+أحسن مسافة في كل جيل، ومقارنة الناتج بجولة عشوائية.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Solve the travelling salesman problem on the Egyptian cities in
+data/egypt_cities.csv with a genetic algorithm:
+ - a population of tours (permutations), population size 100,
+ - tournament selection (k=3),
+ - ordered crossover (OX) and swap mutation,
+ - elitism (best tour carried over unchanged),
+ - 300 generations, fixed random seed so the result is reproducible.
+Report the best tour length in km, the route, the improvement over a random
+tour, and the generation where the best tour first appeared.
+
+Notes: distances in km on the earth&#x27;s surface (haversine). Fitness = 1 / length.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">cities: 18
+best tour length: 2201.1 km
+best found at generation: 40
+random tour for comparison: 6005.6 km
+improvement: 63.3%
+route: Hurghada -&gt; Sharm El Sheikh -&gt; Suez -&gt; Zagazig -&gt; Tanta -&gt; Alexandria -&gt; Mansoura -&gt; Damietta -&gt; Port Said -&gt; Ismailia -&gt; Cairo -&gt; Giza -&gt; Beni Suef -&gt; Minya -&gt; Asyut -&gt; Sohag -&gt; Luxor -&gt; Aswan -&gt; Hurghada
+
+first 10 generations (best length): 3621, 3621, 3621, 3569, 3412, 3412, 3375, 3317, 3317, 3317
+last 5 generations (best length): 2201, 2201, 2201, 2201, 2201</pre></details>
+    <p class="links"><a href="projects/04_genetic_algorithm_tsp.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="supervised" data-text="project 05 - the perceptron from scratch الـperceptron من الصفر على الإيريس، وليه مش بيحل كل حاجة اكتب الـperceptron بنفسك بـ numpy (من غير sklearn) وشغّله على الإيريس:
+(1) setosa ضد versicolor باستخدام طول وعرض البتلة - لازم يفصلهم 100%،
+(2) versicolor ضد virginica - وقول ليه مش بيوصل لـ100%.
+طبّع البيانات، واطبع عدد الـupdates والدقة في الحالتين. implement the classic perceptron learning rule with numpy only:
+    w &lt;- w + lr * (y - y_hat) * x,  y in {-1, +1}
+use features petal_length_cm and petal_width_cm from data/iris.csv after
+standardising them, with a 70/30 train/test split and a fixed seed.
+
+run it twice:
+ 1. setosa vs versicolor. it must converge (no weight updates needed on a full
+    pass) and classify the test set with 100% accuracy.
+ 2. versicolor vs virginica. it will keep updating weights: report how many
+    updates happened in a fixed budget of epochs and the test accuracy.
+
+explain in two lines why the second pair is not perfectly separable.">
+    <header>
+      <span class="num">05</span>
+      <div>
+        <h2>The perceptron from scratch</h2>
+        <p class="ar" dir="auto">الـperceptron من الصفر على الإيريس، وليه مش بيحل كل حاجة</p>
+      </div>
+      <span class="tag">Supervised</span>
+    </header>
+    <p class="run"><code>python projects/05_perceptron.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب الـperceptron بنفسك بـ numpy (من غير sklearn) وشغّله على الإيريس:
+(1) setosa ضد versicolor باستخدام طول وعرض البتلة - لازم يفصلهم 100%،
+(2) versicolor ضد virginica - وقول ليه مش بيوصل لـ100%.
+طبّع البيانات، واطبع عدد الـupdates والدقة في الحالتين.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement the classic perceptron learning rule with numpy only:
+    w &lt;- w + lr * (y - y_hat) * x,  y in {-1, +1}
+Use features petal_length_cm and petal_width_cm from data/iris.csv after
+standardising them, with a 70/30 train/test split and a fixed seed.
+
+Run it twice:
+ 1. setosa vs versicolor. It must converge (no weight updates needed on a full
+    pass) and classify the test set with 100% accuracy.
+ 2. versicolor vs virginica. It will keep updating weights: report how many
+    updates happened in a fixed budget of epochs and the test accuracy.
+
+Explain in two lines why the second pair is not perfectly separable.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">perceptron on iris, features = petal length + petal width, standardised
+
+setosa (+1) vs versicolor (-1): samples=100, train=70, test=30
+  epochs=2 weight_updates=2
+  weights=[-0.153, -0.124] bias=0.000
+  train accuracy=1.000  test accuracy=1.000
+
+versicolor (+1) vs virginica (-1): samples=100, train=70, test=30
+  epochs=126 weight_updates=279
+  weights=[-0.707, -0.16] bias=0.100
+  train accuracy=1.000  test accuracy=0.767
+
+setosa is linearly separable from versicolor, so the updates stop early.
+versicolor and virginica overlap in petal size, so the same rule needs
+126 epochs and 279 corrections there, and still misses 7 of 30 unseen
+flowers. A straight line cannot describe that boundary.</pre></details>
+    <p class="links"><a href="projects/05_perceptron.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="supervised" data-text="project 06 - k-nearest neighbours from scratch knn من الصفر مع تجربة k وconfusion matrix اكتب knn بنفسك (مسافة إقليدية، بدون مكتبات ml) وصنّف أنواع الإيريس التلاتة.
+جرّب k من 1 لـ 20 واطبع الدقة لكل k، واختار أحسن k، واطبع confusion matrix
+وprecision وrecall لكل نوع. implement k-nearest neighbours with numpy only:
+ - standardise the 4 iris features (fit the mean/std on the training set only),
+ - 70/30 stratified split with a fixed seed,
+ - for k = 1..20 report test accuracy,
+ - for the best k print the confusion matrix and per-class precision/recall.
+no sklearn, no scipy distance helpers.">
+    <header>
+      <span class="num">06</span>
+      <div>
+        <h2>K-nearest neighbours from scratch</h2>
+        <p class="ar" dir="auto">KNN من الصفر مع تجربة k وconfusion matrix</p>
+      </div>
+      <span class="tag">Supervised</span>
+    </header>
+    <p class="run"><code>python projects/06_knn.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب KNN بنفسك (مسافة إقليدية، بدون مكتبات ML) وصنّف أنواع الإيريس التلاتة.
+جرّب k من 1 لـ 20 واطبع الدقة لكل k، واختار أحسن k، واطبع confusion matrix
+وprecision وrecall لكل نوع.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement k-nearest neighbours with numpy only:
+ - standardise the 4 iris features (fit the mean/std on the training set only),
+ - 70/30 stratified split with a fixed seed,
+ - for k = 1..20 report test accuracy,
+ - for the best k print the confusion matrix and per-class precision/recall.
+No sklearn, no scipy distance helpers.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">train=105  test=45  features=4
+accuracy by k:
+  k= 1  acc=1.000
+  k= 2  acc=1.000
+  k= 3  acc=0.978
+  k= 4  acc=0.956
+  k= 5  acc=0.956
+  k= 6  acc=0.956
+  k= 7  acc=0.978
+  k= 8  acc=0.978
+  k= 9  acc=0.978
+  k=10  acc=0.978
+  k=11  acc=0.978
+  k=12  acc=0.978
+  k=13  acc=1.000
+  k=14  acc=0.978
+  k=15  acc=1.000
+  k=16  acc=0.978
+  k=17  acc=1.000
+  k=18  acc=1.000
+  k=19  acc=1.000
+  k=20  acc=0.978
+
+best k = 1  test accuracy = 1.000
+confusion matrix (rows = true, cols = predicted), classes: [&#x27;setosa&#x27;, &#x27;versicolor&#x27;, &#x27;virginica&#x27;]
+              setosa  versicolor   virginica
+setosa            15           0           0
+versicol           0          15           0
+virginic           0           0          15
+  setosa       precision=1.000 recall=1.000
+  versicolor   precision=1.000 recall=1.000
+  virginica    precision=1.000 recall=1.000
+
+On iris the three species are far apart, so even k=1 scores 1.000 here:
+with clean, well separated classes the neighbour vote barely matters.
+k=1 is the fragile choice when labels are noisy, because one wrong
+neighbour decides the answer; larger k averages that noise away.</pre></details>
+    <p class="links"><a href="projects/06_knn.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="supervised" data-text="project 07 - linear regression two ways الانحدار الخطي مرتين: gradient descent و normal equation توقع استهلاك البنزين (mpg) لعربيات من داتا حقيقية (data/auto_mpg.csv) باستخدام
+وزن العربية وقوة الموتور والسعة. اعملها مرتين: gradient descent و normal
+equation، وقارن rmse و r² على نفس بيانات الاختبار، وقارن بالـbaseline اللي
+بيتوقع المتوسط. predict mpg from weight, horsepower and displacement in data/auto_mpg.csv.
+ 1. split 80/20 with a fixed seed, standardise the features using train stats.
+ 2. fit with batch gradient descent (report the loss every 100 epochs).
+ 3. fit the same model in closed form: theta = (x^t x)^-1 x^t y.
+ 4. report rmse and r^2 for both fits on the test set, plus the rmse of a
+    baseline that always predicts the training mean.
+ 5. print the coefficients and say which feature matters most.
+
+no sklearn. numpy and pandas only.">
+    <header>
+      <span class="num">07</span>
+      <div>
+        <h2>Linear regression two ways</h2>
+        <p class="ar" dir="auto">الانحدار الخطي مرتين: gradient descent و normal equation</p>
+      </div>
+      <span class="tag">Supervised</span>
+    </header>
+    <p class="run"><code>python projects/07_linear_regression.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">توقع استهلاك البنزين (mpg) لعربيات من داتا حقيقية (data/auto_mpg.csv) باستخدام
+وزن العربية وقوة الموتور والسعة. اعملها مرتين: gradient descent و normal
+equation، وقارن RMSE و R² على نفس بيانات الاختبار، وقارن بالـbaseline اللي
+بيتوقع المتوسط.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Predict mpg from weight, horsepower and displacement in data/auto_mpg.csv.
+ 1. Split 80/20 with a fixed seed, standardise the features using train stats.
+ 2. Fit with batch gradient descent (report the loss every 100 epochs).
+ 3. Fit the same model in closed form: theta = (X^T X)^-1 X^T y.
+ 4. Report RMSE and R^2 for both fits on the test set, plus the RMSE of a
+    baseline that always predicts the training mean.
+ 5. Print the coefficients and say which feature matters most.
+
+No sklearn. numpy and pandas only.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">epoch 100  mse=  17.193
+  epoch 200  mse=  17.103
+  epoch 300  mse=  17.081
+  epoch 400  mse=  17.076
+  epoch 500  mse=  17.074
+  epoch 600  mse=  17.074
+
+samples: train=316 test=80 features=[&#x27;weight&#x27;, &#x27;horsepower&#x27;, &#x27;displacement&#x27;]
+model                 RMSE      R2
+baseline (mean)      8.081  -0.032
+gradient descent     4.626   0.662
+normal equation      4.625   0.662
+
+coefficients (standardised features):
+  weight          -4.403
+  horsepower      -1.754
+  displacement    -0.631
+  intercept       23.228
+
+loss after 1 epoch = 599.9, after 600 = 17.1
+strongest feature: weight</pre></details>
+    <p class="links"><a href="projects/07_linear_regression.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="supervised" data-text="project 08 - logistic regression for breast cancer diagnosis لوجستيك ريجريشن لتشخيص سرطان الثدي مع roc-auc اكتب logistic regression من الصفر (sigmoid + cross-entropy + gradient descent)
+وصنّف الأورام (خبيث/حميد) من data/breast_cancer.csv. طبّع الخصائص، اطبع الـloss
+كل 200 خطوة، وبعدين accuracy وprecision وrecall وf1 وroc-auc. classify tumours in data/breast_cancer.csv (diagnosis: malignant / benign, 30
+numeric features). use numpy only:
+ - standardise features with train statistics, 80/20 split, fixed seed,
+ - sigmoid + binary cross-entropy, batch gradient descent, lr = 0.1,
+ - print the loss every 200 epochs,
+ - evaluate: accuracy, precision, recall, f1 and roc-auc (compute auc yourself
+   from the sorted scores, no sklearn),
+ - report the 3 features with the largest absolute weight and explain what a
+   false negative costs in this problem.">
+    <header>
+      <span class="num">08</span>
+      <div>
+        <h2>Logistic regression for breast cancer diagnosis</h2>
+        <p class="ar" dir="auto">لوجستيك ريجريشن لتشخيص سرطان الثدي مع ROC-AUC</p>
+      </div>
+      <span class="tag">Supervised</span>
+    </header>
+    <p class="run"><code>python projects/08_logistic_regression.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب logistic regression من الصفر (sigmoid + cross-entropy + gradient descent)
+وصنّف الأورام (خبيث/حميد) من data/breast_cancer.csv. طبّع الخصائص، اطبع الـloss
+كل 200 خطوة، وبعدين accuracy وprecision وrecall وF1 وROC-AUC.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Classify tumours in data/breast_cancer.csv (diagnosis: malignant / benign, 30
+numeric features). Use numpy only:
+ - standardise features with train statistics, 80/20 split, fixed seed,
+ - sigmoid + binary cross-entropy, batch gradient descent, lr = 0.1,
+ - print the loss every 200 epochs,
+ - evaluate: accuracy, precision, recall, F1 and ROC-AUC (compute AUC yourself
+   from the sorted scores, no sklearn),
+ - report the 3 features with the largest absolute weight and explain what a
+   false negative costs in this problem.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">epoch  200  loss=0.0789
+  epoch  400  loss=0.0646
+  epoch  600  loss=0.0582
+  epoch  800  loss=0.0543
+  epoch 1000  loss=0.0517
+
+samples: train=455 test=114  features=30
+positive class = malignant (212 of 569 in the whole set)
+confusion matrix: TP=43 FP=0 FN=4 TN=67
+accuracy=0.965 precision=1.000 recall=0.915 f1=0.956
+ROC-AUC=0.996
+
+top 3 features by |weight|:
+  radius_error               0.984
+  worst_texture              0.913
+  worst_radius               0.845
+
+A false negative means a malignant tumour reported as benign, which can
+delay treatment, so in this task recall matters more than precision.</pre></details>
+    <p class="links"><a href="projects/08_logistic_regression.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="nlp" data-text="project 09 - naive bayes spam filter فلتر سبام بـnaive bayes على 5574 رسالة حقيقية اكتب فلتر سبام بـ multinomial naive bayes من الصفر على data/sms_spam.tsv
+(5574 رسالة حقيقية). قسّم البيانات 80/20، احسب الاحتمالات مع laplace smoothing،
+واطبع accuracy وprecision وrecall وf1، وأهم 10 كلمات بتدل على السبام. build a spam filter from scratch on data/sms_spam.tsv (label = ham/spam):
+ - lowercase, split on non-letters, keep tokens of length &gt;= 2,
+ - count word frequencies per class, use laplace smoothing (alpha = 1),
+ - classify with log probabilities (explain why you must not multiply raw
+   probabilities),
+ - report accuracy, precision, recall, f1 and the confusion matrix on a 80/20
+   split with a fixed seed,
+ - print the 10 tokens with the highest spam/ham log-ratio and the 5 most
+   frequent words overall.">
+    <header>
+      <span class="num">09</span>
+      <div>
+        <h2>Naive Bayes spam filter</h2>
+        <p class="ar" dir="auto">فلتر سبام بـNaive Bayes على 5574 رسالة حقيقية</p>
+      </div>
+      <span class="tag">NLP</span>
+    </header>
+    <p class="run"><code>python projects/09_naive_bayes_spam.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب فلتر سبام بـ Multinomial Naive Bayes من الصفر على data/sms_spam.tsv
+(5574 رسالة حقيقية). قسّم البيانات 80/20، احسب الاحتمالات مع Laplace smoothing،
+واطبع accuracy وprecision وrecall وF1، وأهم 10 كلمات بتدل على السبام.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Build a spam filter from scratch on data/sms_spam.tsv (label = ham/spam):
+ - lowercase, split on non-letters, keep tokens of length &gt;= 2,
+ - count word frequencies per class, use Laplace smoothing (alpha = 1),
+ - classify with log probabilities (explain why you must not multiply raw
+   probabilities),
+ - report accuracy, precision, recall, F1 and the confusion matrix on a 80/20
+   split with a fixed seed,
+ - print the 10 tokens with the highest spam/ham log-ratio and the 5 most
+   frequent words overall.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">messages: total=5574 train=4459 test=1115
+vocabulary=6901  spam in train=611  ham in train=3848
+confusion matrix: TP=126 FP=7 FN=10 TN=972
+accuracy=0.9848 precision=0.9474 recall=0.9265 f1=0.9368
+
+top 10 spam-indicating tokens (log ratio):
+  claim           5.55
+  prize           5.33
+  tone            4.96
+  ppm             4.81
+  guaranteed      4.81
+  cs              4.74
+  pobox           4.63
+  awarded         4.58
+  uk              4.42
+  ringtone        4.38
+
+5 most frequent tokens overall: to(1802), you(1741), the(1046), and(759), in(722)
+
+Multiply raw probabilities underflows to zero for long messages, so the
+classifier adds log probabilities instead and compares the two totals.</pre></details>
+    <p class="links"><a href="projects/09_naive_bayes_spam.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="unsupervised" data-text="project 10 - k-means clustering on iris k-means مع elbow وsilhouette ومقارنة بالأنواع الحقيقية اكتب k-means من الصفر (تهيئة k-means++، مسافة إقليدية، تكرار لحد الاستقرار)
+وشغّله على الإيريس من غير ما تستخدم الأنواع. جرّب k من 2 لـ 6، اطبع الـinertia
+لكل k (elbow)، وبعدين احسب الـsilhouette لـ k=3 وقارن الـclusters بالأنواع
+الحقيقية. implement k-means with numpy only:
+ - k-means++ initialisation,
+ - iterate until the assignments stop changing (print the number of iterations),
+ - for k = 2..6 report the inertia (sum of squared distances to the centroid),
+ - for k = 3 also report the silhouette score (computed by hand) and a table of
+   cluster vs real species (purity),
+ - explain in two lines why the elbow is not a proof of the right k.">
+    <header>
+      <span class="num">10</span>
+      <div>
+        <h2>K-means clustering on iris</h2>
+        <p class="ar" dir="auto">k-means مع elbow وsilhouette ومقارنة بالأنواع الحقيقية</p>
+      </div>
+      <span class="tag">Unsupervised</span>
+    </header>
+    <p class="run"><code>python projects/10_kmeans.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب k-means من الصفر (تهيئة k-means++، مسافة إقليدية، تكرار لحد الاستقرار)
+وشغّله على الإيريس من غير ما تستخدم الأنواع. جرّب k من 2 لـ 6، اطبع الـinertia
+لكل k (elbow)، وبعدين احسب الـsilhouette لـ k=3 وقارن الـclusters بالأنواع
+الحقيقية.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement k-means with numpy only:
+ - k-means++ initialisation,
+ - iterate until the assignments stop changing (print the number of iterations),
+ - for k = 2..6 report the inertia (sum of squared distances to the centroid),
+ - for k = 3 also report the silhouette score (computed by hand) and a table of
+   cluster vs real species (purity),
+ - explain in two lines why the elbow is not a proof of the right k.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">samples=150 features=4
+k        inertia  iterations
+2         152.35           4
+3          78.85           6
+4          57.26           5
+5          49.85           8
+6          39.04          12
+
+k=3  inertia=78.85  iterations=6  silhouette=0.553
+
+cluster vs species:
+  cluster       setosa  versicolor   virginica
+  0                  0          48          14
+  1                  0           2          36
+  2                 50           0           0
+purity = 134/150 = 0.893
+
+The elbow shows where extra clusters stop buying much, but it is a visual
+rule of thumb; silhouette and how the clusters are used decide the rest.</pre></details>
+    <p class="links"><a href="projects/10_kmeans.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="unsupervised" data-text="project 11 - pca from scratch pca من الصفر على 13 خاصية كيميائية للنبيذ اكتب pca بنفسك (توسيط + مصفوفة التغاير + قيم ومتجهات ذاتية) وشغّله على بيانات
+النبيذ (13 خاصية كيميائية، 3 أنواع). اطبع نسبة التباين المفسَّر لكل مكوّن، وكم
+مكوّن محتاج عشان تفسّر 95%، وارسم/اطبع إسقاط أول مكوّنين. implement pca with numpy only on data/wine.csv (13 numeric features):
+ - centre the data (and standardise it, then say why standardising changes the
+   result when features have different units),
+ - covariance matrix, eigenvalues and eigenvectors,
+ - explained variance ratio per component and the cumulative curve,
+ - how many components are needed for 95% of the variance,
+ - the 2d projection of the first two components, with the class of each point
+   printed as a compact table or saved to pca_projection.csv.">
+    <header>
+      <span class="num">11</span>
+      <div>
+        <h2>PCA from scratch</h2>
+        <p class="ar" dir="auto">PCA من الصفر على 13 خاصية كيميائية للنبيذ</p>
+      </div>
+      <span class="tag">Unsupervised</span>
+    </header>
+    <p class="run"><code>python projects/11_pca.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب PCA بنفسك (توسيط + مصفوفة التغاير + قيم ومتجهات ذاتية) وشغّله على بيانات
+النبيذ (13 خاصية كيميائية، 3 أنواع). اطبع نسبة التباين المفسَّر لكل مكوّن، وكم
+مكوّن محتاج عشان تفسّر 95%، وارسم/اطبع إسقاط أول مكوّنين.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Implement PCA with numpy only on data/wine.csv (13 numeric features):
+ - centre the data (and standardise it, then say why standardising changes the
+   result when features have different units),
+ - covariance matrix, eigenvalues and eigenvectors,
+ - explained variance ratio per component and the cumulative curve,
+ - how many components are needed for 95% of the variance,
+ - the 2D projection of the first two components, with the class of each point
+   printed as a compact table or saved to pca_projection.csv.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">samples=178 features=13
+component     eigenvalue   explained  cumulative
+PC1                4.732      36.2%       36.2%
+PC2                2.511      19.2%       55.4%
+PC3                1.454      11.1%       66.5%
+PC4                0.924       7.1%       73.6%
+PC5                0.858       6.6%       80.2%
+PC6                0.645       4.9%       85.1%
+PC7                0.554       4.2%       89.3%
+PC8                0.350       2.7%       92.0%
+PC9                0.291       2.2%       94.2%
+PC10               0.252       1.9%       96.2%
+PC11               0.227       1.7%       97.9%
+PC12               0.170       1.3%       99.2%
+PC13               0.104       0.8%      100.0%
+
+components needed for 95% of the variance: 10 of 13
+what PC1 is made of (largest loadings):
+  flavanoids              -0.423
+  total_phenols           -0.395
+  od280_od315             -0.376
+
+2D projection written to pca_projection.csv (178 rows)
+class means on PC1: {&#x27;class_0&#x27;: -2.28, &#x27;class_1&#x27;: 0.04, &#x27;class_2&#x27;: 2.75}
+
+Standardising matters because proline is measured in hundreds while hue is
+a ratio near 1: without it, PC1 would just follow the largest-unit feature.</pre></details>
+    <p class="links"><a href="projects/11_pca.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="neural" data-text="project 12 - a small neural network from scratch شبكة عصبية 64-32-10 بـbackprop يدوي على الأرقام المكتوبة اكتب شبكة عصبية بطبقة مخفية واحدة بـ numpy بس (forward + backprop يدوي) تتعلم
+أرقام مكتوبة بخط اليد (8x8) من data/digits.csv. طبقة مخفية 32 وحدة بـrelu،
+وsoftmax في الآخر، وmini-batch gradient descent، واطبع الـloss والدقة كل epoch
+وبعدين confusion matrix. train a 64-32-10 network on data/digits.csv (1797 handwritten digits, 8x8
+pixels, labels 0-9) with numpy only:
+ - standardise the 64 pixel features, 80/20 split, fixed seed,
+ - relu hidden layer of 32 units, softmax output, cross-entropy loss,
+ - mini-batch gradient descent, batch size 32, learning rate 0.1, 40 epochs,
+ - print loss and train/test accuracy every 5 epochs,
+ - final test accuracy and a 10x10 confusion matrix,
+ - say which digit pair is confused most and why that makes sense.
+
+no torch, no sklearn. backprop by hand.">
+    <header>
+      <span class="num">12</span>
+      <div>
+        <h2>A small neural network from scratch</h2>
+        <p class="ar" dir="auto">شبكة عصبية 64-32-10 بـbackprop يدوي على الأرقام المكتوبة</p>
+      </div>
+      <span class="tag">Neural nets</span>
+    </header>
+    <p class="run"><code>python projects/12_mlp_digits.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب شبكة عصبية بطبقة مخفية واحدة بـ numpy بس (forward + backprop يدوي) تتعلم
+أرقام مكتوبة بخط اليد (8x8) من data/digits.csv. طبقة مخفية 32 وحدة بـReLU،
+وsoftmax في الآخر، وmini-batch gradient descent، واطبع الـloss والدقة كل epoch
+وبعدين confusion matrix.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Train a 64-32-10 network on data/digits.csv (1797 handwritten digits, 8x8
+pixels, labels 0-9) with numpy only:
+ - standardise the 64 pixel features, 80/20 split, fixed seed,
+ - ReLU hidden layer of 32 units, softmax output, cross-entropy loss,
+ - mini-batch gradient descent, batch size 32, learning rate 0.1, 40 epochs,
+ - print loss and train/test accuracy every 5 epochs,
+ - final test accuracy and a 10x10 confusion matrix,
+ - say which digit pair is confused most and why that makes sense.
+
+No torch, no sklearn. Backprop by hand.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">epoch  1  loss=0.468  train_acc=0.895  test_acc=0.861
+epoch  5  loss=0.123  train_acc=0.970  test_acc=0.950
+epoch 10  loss=0.063  train_acc=0.990  test_acc=0.967
+epoch 15  loss=0.040  train_acc=0.997  test_acc=0.981
+epoch 20  loss=0.028  train_acc=0.999  test_acc=0.983
+epoch 25  loss=0.021  train_acc=0.999  test_acc=0.983
+epoch 30  loss=0.016  train_acc=0.999  test_acc=0.981
+epoch 35  loss=0.013  train_acc=1.000  test_acc=0.981
+epoch 40  loss=0.011  train_acc=1.000  test_acc=0.981
+
+final test accuracy = 0.981 on 360 images
+confusion matrix (rows = true, cols = predicted):
+          0    1    2    3    4    5    6    7    8    9
+  0      37    0    0    0    0    0    0    0    0    0
+  1       0   36    0    0    0    0    0    0    0    0
+  2       0    1   41    0    0    0    0    0    0    0
+  3       0    0    0   35    0    0    0    0    0    0
+  4       0    0    0    0   28    0    0    0    0    0
+  5       0    0    0    0    0   43    0    0    0    1
+  6       0    0    0    0    0    0   29    0    0    0
+  7       0    0    0    0    1    0    0   35    0    0
+  8       0    0    0    1    0    0    0    0   34    0
+  9       0    1    0    0    0    1    0    0    1   35
+
+most confused pair: 9 predicted as 8 (1 times)
+At 8x8 resolution a thin stroke is one or two pixels, so a 9 whose tail
+blurs into the loop reads as an 8; that is where the remaining errors sit.</pre></details>
+    <p class="links"><a href="projects/12_mlp_digits.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="supervised" data-text="project 13 - a decision tree you can read شجرة قرار cart تتقرا كنص على بيانات تيتانيك اكتب شجرة قرار cart من الصفر (gini + أفضل تقسيم + توقف عند أقصى عمق) تتوقع
+مين نجا من تيتانيك من data/titanic.csv. اطبع الشجرة كنص مفهوم، والدقة، وأهم
+الخصائص. build a decision tree with numpy/pandas only on data/titanic.csv:
+ - features: pclass, sex (0/1), age (missing filled with the median), sibsp,
+   parch, fare, embarked (3 one-hot columns),
+ - criterion: gini impurity, split on the best (feature, threshold) pair,
+ - stop at max_depth=4 or when a node is pure / has fewer than 5 samples,
+ - print the tree as indented text with the rule at every node,
+ - report train and test accuracy (80/20, fixed seed),
+ - report which feature reduces impurity the most across the whole tree.">
+    <header>
+      <span class="num">13</span>
+      <div>
+        <h2>A decision tree you can read</h2>
+        <p class="ar" dir="auto">شجرة قرار CART تتقرا كنص على بيانات تيتانيك</p>
+      </div>
+      <span class="tag">Supervised</span>
+    </header>
+    <p class="run"><code>python projects/13_decision_tree.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">اكتب شجرة قرار CART من الصفر (gini + أفضل تقسيم + توقف عند أقصى عمق) تتوقع
+مين نجا من تيتانيك من data/titanic.csv. اطبع الشجرة كنص مفهوم، والدقة، وأهم
+الخصائص.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Build a decision tree with numpy/pandas only on data/titanic.csv:
+ - features: Pclass, Sex (0/1), Age (missing filled with the median), SibSp,
+   Parch, Fare, Embarked (3 one-hot columns),
+ - criterion: gini impurity, split on the best (feature, threshold) pair,
+ - stop at max_depth=4 or when a node is pure / has fewer than 5 samples,
+ - print the tree as indented text with the rule at every node,
+ - report train and test accuracy (80/20, fixed seed),
+ - report which feature reduces impurity the most across the whole tree.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">Sex &lt;= 0.50 ?  (gini gain 0.132, n=712)
+  yes:
+        Pclass &lt;= 2.50 ?  (gini gain 0.098, n=252)
+          yes:
+                Fare &lt;= 28.86 ?  (gini gain 0.004, n=133)
+                  yes:
+                        Age &lt;= 37.00 ?  (gini gain 0.007, n=54)
+                          yes:
+                                -&gt; predict survived (37/40 survived)
+                          no:
+                                -&gt; predict survived (11/14 survived)
+                  no:
+                        Parch &lt;= 1.50 ?  (gini gain 0.006, n=79)
+                          yes:
+                                -&gt; predict survived (65/65 survived)
+                          no:
+                                -&gt; predict survived (12/14 survived)
+          no:
+                Fare &lt;= 23.35 ?  (gini gain 0.074, n=119)
+                  yes:
+                        Fare &lt;= 7.89 ?  (gini gain 0.031, n=97)
+                          yes:
+                                -&gt; predict survived (27/36 survived)
+                          no:
+                                -&gt; predict died (30/61 survived)
+                  no:
+                        SibSp &lt;= 1.50 ?  (gini gain 0.020, n=22)
+                          yes:
+                                -&gt; predict died (2/10 survived)
+                          no:
+                                -&gt; predict died (0/12 survived)
+  no:
+        Age &lt;= 3.50 ?</pre></details>
+    <p class="links"><a href="projects/13_decision_tree.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="recommender" data-text="project 14 - a movie recommender نظام توصية أفلام: user-based و item-based cf عندك تقييمات حقيقية لأفلام (data/movielens_ratings.csv). اعمل نظام توصية
+collaborative filtering من الصفر، مرتين: user-based و item-based. قارن الـrmse
+بخطين بسيطين (المتوسط العام، ومتوسط كل مستخدم)، وبعدين اطلع أفضل 5 أفلام
+لمستخدم معيّن، واشرح أي طريقة كسبت وليه. build a recommender on data/movielens_ratings.csv (userid, movieid, rating):
+ 1. hold out 20% of the ratings at random with a fixed seed,
+ 2. baseline a: always predict the global mean rating,
+ 3. baseline b: always predict the user&#x27;s own mean rating,
+ 4. user-based cf: cosine similarity between users on mean-centred ratings,
+    at most 20 neighbours, only neighbours with positive similarity and at
+    least 3 movies in common,
+ 5. item-based cf: cosine similarity between movies, at most 20 of the user&#x27;s
+    own rated movies as neighbours,
+ 6. report rmse for all four, and the top 5 unseen movies for user 1 using the
+    better method.">
+    <header>
+      <span class="num">14</span>
+      <div>
+        <h2>A movie recommender</h2>
+        <p class="ar" dir="auto">نظام توصية أفلام: user-based و item-based CF</p>
+      </div>
+      <span class="tag">Recommender</span>
+    </header>
+    <p class="run"><code>python projects/14_recommender.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">عندك تقييمات حقيقية لأفلام (data/movielens_ratings.csv). اعمل نظام توصية
+collaborative filtering من الصفر، مرتين: user-based و item-based. قارن الـRMSE
+بخطين بسيطين (المتوسط العام، ومتوسط كل مستخدم)، وبعدين اطلع أفضل 5 أفلام
+لمستخدم معيّن، واشرح أي طريقة كسبت وليه.</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Build a recommender on data/movielens_ratings.csv (userId, movieId, rating):
+ 1. hold out 20% of the ratings at random with a fixed seed,
+ 2. baseline A: always predict the global mean rating,
+ 3. baseline B: always predict the user&#x27;s own mean rating,
+ 4. user-based CF: cosine similarity between users on mean-centred ratings,
+    at most 20 neighbours, only neighbours with positive similarity and at
+    least 3 movies in common,
+ 5. item-based CF: cosine similarity between movies, at most 20 of the user&#x27;s
+    own rated movies as neighbours,
+ 6. report RMSE for all four, and the top 5 unseen movies for user 1 using the
+    better method.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">ratings: total=5762 train=4568 test=1194
+users=119 movies=243 global mean rating=3.781
+RMSE global mean   = 0.9987
+RMSE user mean     = 0.9284
+RMSE user-based CF = 0.9444
+RMSE item-based CF = 0.8997
+
+top 5 recommendations for user 1 (mean rating 4.34, 61 movies seen):
+  One Flew Over the Cuckoo&#x27;s Nest (1975)            predicted 4.81
+  Interstellar (2014)                               predicted 4.80
+  Terminator 2: Judgment Day (1991)                 predicted 4.73
+  South Park: Bigger, Longer and Uncut (1999)       predicted 4.72
+  Rear Window (1954)                                predicted 4.71
+
+Item-based CF wins here because the user-item matrix is sparse: two users
+share few movies, so user similarities are noisy, while a user always has
+plenty of rated movies to compare a candidate film against.</pre></details>
+    <p class="links"><a href="projects/14_recommender.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article>
+  <article class="card" data-topic="nlp" data-text="project 15 - a mini search engine with tf-idf محرك بحث صغير بـtf-idf وcosine similarity عندك 32 مقال قصير عن الـai في data/docs.txt. اعمل محرك بحث صغير: احسب tf-idf
+لكل كلمة، وcosine similarity بين السؤال والمقالات، وارجع أفضل 3 نتائج. وبعدين
+قيّم البحث على 5 أسئلة عندها إجابة معروفة (precision@3). build a search engine over data/docs.txt (documents separated by blank lines,
+first line of each is &quot;### title&quot;):
+ - tokenise to lowercase words, drop stop words and single characters,
+ - compute tf-idf per document (tf = raw count, idf = log(n / df)),
+ - rank documents for a query by cosine similarity,
+ - print the top 3 documents for each query in queries,
+ - for the 5 queries in qrels compute precision@3 and report the mean,
+ - explain in two lines why tf alone or idf alone would rank worse.">
+    <header>
+      <span class="num">15</span>
+      <div>
+        <h2>A mini search engine with TF-IDF</h2>
+        <p class="ar" dir="auto">محرك بحث صغير بـTF-IDF وcosine similarity</p>
+      </div>
+      <span class="tag">NLP</span>
+    </header>
+    <p class="run"><code>python projects/15_tfidf_search.py</code></p>
+    <details><summary>المطلوب (Arabic)</summary><pre class="ar" dir="auto">عندك 32 مقال قصير عن الـAI في data/docs.txt. اعمل محرك بحث صغير: احسب TF-IDF
+لكل كلمة، وcosine similarity بين السؤال والمقالات، وارجع أفضل 3 نتائج. وبعدين
+قيّم البحث على 5 أسئلة عندها إجابة معروفة (precision@3).</pre></details>
+    <details><summary>Requirement (English)</summary><pre>Build a search engine over data/docs.txt (documents separated by blank lines,
+first line of each is &quot;### Title&quot;):
+ - tokenise to lowercase words, drop stop words and single characters,
+ - compute TF-IDF per document (tf = raw count, idf = log(N / df)),
+ - rank documents for a query by cosine similarity,
+ - print the top 3 documents for each query in QUERIES,
+ - for the 5 queries in QRELS compute precision@3 and report the mean,
+ - explain in two lines why TF alone or IDF alone would rank worse.</pre></details>
+    <details><summary>Expected output</summary><pre class="out">documents=31  vocabulary=467
+
+query: how does gradient descent work
+  * 0.437  Gradient descent
+    0.287  Backpropagation
+    0.119  Natural language processing
+  relevant doc found at rank 1; precision@3 = 1/3
+
+query: what is overfitting and how to reduce it
+  * 0.496  Overfitting
+    0.105  Decision tree
+    0.000  Word embeddings
+  relevant doc found at rank 1; precision@3 = 1/3
+
+query: difference between precision and recall
+  * 0.495  Precision and recall
+    0.093  Attention
+    0.081  Support vector machine
+  relevant doc found at rank 1; precision@3 = 1/3
+
+query: how does a transformer use attention
+  * 0.376  Transformer
+  * 0.267  Attention
+    0.118  Large language model
+  relevant doc found at rank 1; precision@3 = 2/3
+
+query: what is tf-idf used for in search
+  * 0.393  TF-IDF
+    0.097  Retrieval augmented generation
+    0.000  Word embeddings
+  relevant doc found at rank 1; precision@3 = 1/3
+
+precision@3 over 5 queries = 0.400  (only 1-2 docs are relevant per query,
+ so precision@3 is capped: 6/15 is the best possible here)
+MRR = 1.000
+
+TF alone ranks long documents high because they repeat common words; IDF
+alone ignores how often a word appears in the document. TF-IDF needs both.</pre></details>
+    <p class="links"><a href="projects/15_tfidf_search.py">open the code</a> &middot; <a href="RESULTS.md">RESULTS.md</a> &middot; <a href="README.md">README</a></p>
+  </article></main>
+
+  <footer>
+    Run anything with <code>python projects/&lt;file&gt;</code> after <code>pip install -r requirements.txt</code>.
+    Numbers in "Expected output" come from the bundled data, so your run should match.
+    <br>كل رقم في "Expected output" طالع من نفس الداتا اللي في الريبو، فالمفروض نتيجتك تطلع زيها.
+  </footer>
+</div>
+<script>
+  const cards = [...document.querySelectorAll('.card')];
+  const q = document.getElementById('q');
+  const count = document.getElementById('count');
+  let topic = 'all';
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const okTopic = topic === 'all' || c.dataset.topic === topic;
+      const okText = !term || c.dataset.text.includes(term);
+      const show = okTopic && okText;
+      c.classList.toggle('hidden', !show);
+      if (show) shown++;
+    }
+    count.textContent = shown + ' of ' + cards.length + ' projects';
+  }
+  q.addEventListener('input', apply);
+  for (const b of document.querySelectorAll('.chip')) {
+    b.addEventListener('click', () => {
+      topic = b.dataset.filter;
+      document.querySelectorAll('.chip').forEach(x => x.classList.toggle('active', x === b));
+      apply();
+    });
+  }
+  apply();
+</script>
+</body>
+</html>
