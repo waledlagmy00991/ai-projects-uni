@@ -1,0 +1,31 @@
+name: import-repo
+on:
+  push:
+    paths:
+      - .github/workflows/import.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the archive
+        run: |
+          set -e
+          shopt -s dotglob
+          zipfile=$(ls [0-9]*-*.zip | head -1)
+          echo "using $zipfile"
+          unzip -q "$zipfile" -d /tmp/u
+          src=$(ls -d /tmp/u/*/ | head -1)
+          rm -rf projects data
+          rm -f [0-9]*-*
+          cp -a "$src". .
+          rm -rf .github
+      - name: Commit
+        run: |
+          git config user.name "Waled Elagmy"
+          git config user.email "waled224103644@nmu.edu.eg"
+          git add -A
+          git commit -m "Add 15 university AI projects: requirements, code, explanations and offline data"
+          git push
